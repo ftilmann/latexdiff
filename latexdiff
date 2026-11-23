@@ -34,7 +34,6 @@
 # Note references to issue numbers are for the github repository of latexdiff: https://github.com/ftilmann/latexdiff
 #
 # Version 1.4.1: 
-#
 # New features:
 # - add type COLOR, which is the same as UNDERLINE but without wavy underlining of added text
 #
@@ -42,6 +41,7 @@
 # - For commands that were both in safecmd and textcmd lists, and which have optional arguments before the last textual argument, changes in those optional arguments would 
 #   lead to incomplete commands being marked up, leading to errors. The check for safe commands now is amended with a check for incomplete commands, whose token ends with {.
 #   Fixes #328 
+# - where \DIFaddend or \DIFdelend were in a different scope from the paired \DIFbegin, the definition of \includegraphics would not get reset as intended. This is fixed by adding keyword \global before the redefinitions. Fixes #341.
 #
 # Version 1.4.0:
 #
@@ -6183,18 +6183,18 @@ verbatim[*]?
 \LetLtxMacro{\DIFOaddend}{\DIFaddend}
 \LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin}
 \LetLtxMacro{\DIFOdelend}{\DIFdelend}
-\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics}
-\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics}
-\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics}
-\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics}
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \global\let\includegraphics\DIFaddincludegraphics}
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \global\let\includegraphics\DIFOincludegraphics}
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \global\let\includegraphics\DIFdelincludegraphics}
+\DeclareRobustCommand{\DIFdelend}{\DIFOdelend \global\let\includegraphics\DIFOincludegraphics}
 \LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL}
 \LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL}
 \LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL}
 \LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL}
-\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics}
-\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics}
-\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics}
-\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics}
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \global\let\includegraphics\DIFaddincludegraphics}
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \global\let\includegraphics\DIFOincludegraphics}
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \global\let\includegraphics\DIFdelincludegraphics}
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOdelendFL \global\let\includegraphics\DIFOincludegraphics}
 %DIF END HIGHLIGHTGRAPHICS PREAMBLE
 
 %% SPECIAL PACKAGE PREAMBLE COMMANDS

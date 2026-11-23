@@ -1,5 +1,6 @@
 \documentclass{article}
 \usepackage{graphicx}
+\usepackage{tabularray}
 
 %opening
 %\title{}
@@ -20,6 +21,17 @@ The Brandenburg Gate (German: Brandenburger Tor) is an 18th-century neoclassical
 \includegraphics[width=0.5\textwidth]{270px-Charles_Meynier_-_Napoleon_in_Berlin}
 
 \caption{Napoleon passing through the Brandenburg Gate after the Battle of Jena-Auerstedt (1806). Painted by Charles Meynier in 1810.}
+
 \end{figure}
+
+\clearpage
+
+Some Text\ \\
+\begin{tblr}[caption={A caption}]{ll}
+A & B\\
+\end{tblr}
+\ \\
+\includegraphics[height=5cm]{example-image-a} 
+
 \end{document}
 
