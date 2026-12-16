@@ -6145,7 +6145,7 @@ verbatim[*]?
 % procidecommand color to make this work for TRADITIONAL and CTRADITIONAL
 \providecommand{\color}[1]{}
 \providecommand{\DIFaddFL}[1]{\DIFadd{#1}}
-\providecommand{\DIFdel}[1]{{\protect\color{red}[..{\scriptsize {removed: #1}} ]}}
+\providecommand{\DIFdelFL}[1]{{\protect\color{red}[..{\scriptsize {removed: #1}} ]}}
 \providecommand{\DIFaddbeginFL}{}
 \providecommand{\DIFaddendFL}{}
 \providecommand{\DIFdelbeginFL}{}
