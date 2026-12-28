@@ -42,6 +42,8 @@
 #   lead to incomplete commands being marked up, leading to errors. The check for safe commands now is amended with a check for incomplete commands, whose token ends with {.
 #   Fixes #328 
 # - where \DIFaddend or \DIFdelend were in a different scope from the paired \DIFbegin, the definition of \includegraphics would not get reset as intended. This is fixed by adding keyword \global before the redefinitions. Fixes #341.
+# - if the graphicx package is loaded, changed or added rows and columns in tables no longer cause "Misplaced \noalign" errors at the following \hline, \toprule etc. (or "Misplaced \omit" at
+#   \multicolumn). The commands switching the markup of figures now expand to \noalign{..} in between the rows of a table. Fixes #212.
 #
 # Version 1.4.0:
 #
@@ -4415,9 +4417,8 @@ Other configuration options:
                                 variable SCALEDELGRAPHICS to set size of deleted figures.
                       Note that changes to the optional parameters will make the figure appear as changed
                       to latexdiff, and this figure will thus be highlighted.
-                      In some circumstances "Misplaced \\noalign" errors can occur if there are certain types
-                      of changes in tables. In this case please use option --graphics-markup=none as a
-                      work-around.
+                      In tables, "Misplaced \\omit" errors can occur if a change begins or ends in between & and
+                      \\multicolumn. In this case please use option --graphics-markup=none as a work-around.
 
 --no-del               Suppress deleted text from the diff. It is similar in effect to the BOLD style,
                        but the deleted text ist not just invisible in the output, it is also not included in the
@@ -4975,9 +4976,8 @@ variable SCALEDELGRAPHICS to set size of deleted figures.
 Note that changes to the optional parameters will make the figure appear as changed
 to latexdiff, and this figure will thus be highlighted.
 
-In some circumstances "Misplaced \noalign" error can occur if there are certain types
-of changes in tables. In this case please use C<--graphics-markup=none> as a
-work-around.
+In tables, "Misplaced \omit" errors can occur if a change begins or ends in between C<&> and
+C<\multicolumn>. In this case please use C<--graphics-markup=none> as a work-around.
 
 
 =item B<--no-del>
@@ -6179,22 +6179,32 @@ verbatim[*]?
 \end{picture}%
 }\hspace*{3pt}}}
 }
+% \DIFaddbegin etc. also switch between the versions of \includegraphics (third argument of \DIFredefine). They are robust
+% commands, i.e. start with \protect. In between two rows of a table this would start the next row, such that a
+% following \hline, \toprule or \multicolumn fails. Therefore, in this position (vertical mode directly within an
+% alignment, i.e. group type 6) they expand to \noalign{..}, followed by the original definition.
+\makeatletter
+\newcommand{\DIFunlessbetweenrows}{\ifnum\ifvmode\currentgrouptype\else0\fi=6 \expandafter\@secondoftwo\else\expandafter\@firstoftwo\fi}
+\newcommand{\DIFredefine}[3]{%
+\DeclareRobustCommand{#1}{#2\global\let\includegraphics#3}%
+\expandafter\def\expandafter#1\expandafter{\expandafter\DIFunlessbetweenrows\expandafter{#1}{\noalign{\global\let\includegraphics#3}#2}}}
+\makeatother
 \LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin}
 \LetLtxMacro{\DIFOaddend}{\DIFaddend}
 \LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin}
 \LetLtxMacro{\DIFOdelend}{\DIFdelend}
-\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \global\let\includegraphics\DIFaddincludegraphics}
-\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \global\let\includegraphics\DIFOincludegraphics}
-\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \global\let\includegraphics\DIFdelincludegraphics}
-\DeclareRobustCommand{\DIFdelend}{\DIFOdelend \global\let\includegraphics\DIFOincludegraphics}
+\DIFredefine{\DIFaddbegin}{\DIFOaddbegin}{\DIFaddincludegraphics}
+\DIFredefine{\DIFaddend}{\DIFOaddend}{\DIFOincludegraphics}
+\DIFredefine{\DIFdelbegin}{\DIFOdelbegin}{\DIFdelincludegraphics}
+\DIFredefine{\DIFdelend}{\DIFOdelend}{\DIFOincludegraphics}
 \LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL}
 \LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL}
 \LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL}
 \LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL}
-\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \global\let\includegraphics\DIFaddincludegraphics}
-\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \global\let\includegraphics\DIFOincludegraphics}
-\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \global\let\includegraphics\DIFdelincludegraphics}
-\DeclareRobustCommand{\DIFdelendFL}{\DIFOdelendFL \global\let\includegraphics\DIFOincludegraphics}
+\DIFredefine{\DIFaddbeginFL}{\DIFOaddbeginFL}{\DIFaddincludegraphics}
+\DIFredefine{\DIFaddendFL}{\DIFOaddendFL}{\DIFOincludegraphics}
+\DIFredefine{\DIFdelbeginFL}{\DIFOdelbeginFL}{\DIFdelincludegraphics}
+\DIFredefine{\DIFdelendFL}{\DIFOdelendFL}{\DIFOincludegraphics}
 %DIF END HIGHLIGHTGRAPHICS PREAMBLE
 
 %% SPECIAL PACKAGE PREAMBLE COMMANDS

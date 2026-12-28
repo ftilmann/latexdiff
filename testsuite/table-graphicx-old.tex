@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+% new column, outside of a float
+\begin{tabular}{|c|c|}
+  \hline
+  Name & First \\
+  \hline
+  alpha & 1.0 \\
+  \hline
+\end{tabular}
+
+\begin{table}
+  \caption{New column, changed value and new row}
+  \begin{tabular}{ll}
+    \toprule
+    Name & Value \\
+    \midrule
+    alpha & 1.0 \\
+    beta & 2.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}
+  \caption{New rows in between lines}
+  \begin{tabular}{ll}
+    \hline
+    Name & Value \\
+    \hline
+    alpha & 1.0 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}
+  \caption{New graphics in a table, only these should have a frame}
+  \begin{tabular}{cc}
+    \includegraphics[width=2cm]{example-image-a} & \includegraphics[width=2cm]{example-image-b} \\
+    first & second \\
+  \end{tabular}
+
+  \includegraphics[width=2cm]{example-image-b}
+\end{table}
+
+\end{document}

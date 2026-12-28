@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\begin{document}
+
+% new column, outside of a float
+\begin{tabular}{|c|c|c|}
+  \hline
+  Name & First & Second \\
+  \hline
+  alpha & 1.0 & 1.5 \\
+  \hline
+\end{tabular}
+
+\begin{table}
+  \caption{New column, changed value and new row}
+  \begin{tabular}{lll}
+    \toprule
+    Name & Value & Error \\
+    \midrule
+    alpha & 1.0 & 0.1 \\
+    beta & 2.5 & 0.2 \\
+    gamma & 3.0 & 0.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}
+  \caption{New rows in between lines}
+  \begin{tabular}{ll}
+    \hline
+    \multicolumn{2}{c}{Results of the survey} \\
+    \hline
+    Name & Value \\
+    \hline
+    alpha & 1.0 \\
+    \hline
+    beta & 2.0 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}
+  \caption{New graphics in a table, only these should have a frame}
+  \begin{tabular}{cc}
+    \includegraphics[width=2cm]{example-image-a} & \includegraphics[width=2cm]{example-image-b} \\
+    first & second \\
+    \includegraphics[width=2cm]{example-image-c} & \includegraphics[width=2cm]{example-image-a} \\
+    third & fourth \\
+  \end{tabular}
+
+  \includegraphics[width=2cm]{example-image-b}
+\end{table}
+
+\end{document}
